@@ -1,0 +1,23 @@
+# Compiled Java
+*.class
+*.jar
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.o
+*.so
+*.dll
+
+# Temp files
+*.tmp
+*.log

@@ -1,0 +1,205 @@
+$Common = "../Common.ui";
+$Container = "../Common/Container.ui";
+$Buttons = "../Common/Buttons.ui";
+$SocialBar = "../Services/SocialBar.ui";
+$Sounds = "../Sounds.ui";
+
+@ButtonLabelStyle = LabelStyle(FontSize: 35, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Start, VerticalAlignment: Center, FontName: "Secondary");
+@SecondaryButtonLabelStyle = LabelStyle(FontSize: 27, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Start, VerticalAlignment: Center, FontName: "Secondary");
+
+@ButtonStyle = TextButtonStyle(
+  Default: (LabelStyle: (...@ButtonLabelStyle, TextColor: #ffd9b3), LabelMaskTexturePath: "HomeButtonLabelGradient.png", Background: (TexturePath: "Runes.png", Color: #ff9966(0.4))),
+  Disabled: (LabelStyle: (...@ButtonLabelStyle, TextColor: #ffffff(0.4)), LabelMaskTexturePath: "HomeButtonLabelGradient.png"),
+  Hovered: (LabelStyle: (...@ButtonLabelStyle, TextColor: #ffb366, FontSize: 42), LabelMaskTexturePath: "HomeButtonLabelHoveredGradient.png", Background: (TexturePath: "Runes.png", Color: #ff8844(0.85))),
+  Pressed: (LabelStyle: (...@ButtonLabelStyle, TextColor: #ffe6cc, FontSize: 42), LabelMaskTexturePath: "HomeButtonLabelHoveredGradient.png", Background: (TexturePath: "Runes.png", Color: #ff7722)),
+  Sounds: $Sounds.@ButtonsMain
+);
+
+@SecondaryButtonStyle = TextButtonStyle(
+  Default: (LabelStyle: (...@SecondaryButtonLabelStyle, TextColor: #ffcc99), LabelMaskTexturePath: "HomeButtonLabelGradient.png", Background: (TexturePath: "Runes.png", Color: #ff9966(0.25))),
+  Hovered: (LabelStyle: (...@SecondaryButtonLabelStyle, TextColor: #ffb366, FontSize: 30), LabelMaskTexturePath: "HomeButtonLabelHoveredGradient.png", Background: (TexturePath: "Runes.png", Color: #ff8844(0.75))),
+  Pressed: (LabelStyle: (...@SecondaryButtonLabelStyle, TextColor: #ffe6cc, FontSize: 30), LabelMaskTexturePath: "HomeButtonLabelHoveredGradient.png", Background: (TexturePath: "Runes.png", Color: #ff7722)),
+  Sounds: $Sounds.@ButtonsMain
+);
+
+Group {
+  Anchor: (Left: 0, Top: 0, Width: 750, Height: 1080);
+  Background: "GradientOverlay.png";
+}
+
+Group #Logo {
+  Anchor: (Left: 50, Top: 90, Width: 530, Height: 310);
+  Background: "../Common/Logo.png";
+}
+
+@PrimaryButton = TextButton {
+  @Sounds = ();
+  Anchor: (Top: 12, Height: 68);
+  Style: (
+    ...@ButtonStyle,
+    Sounds: (
+      ...$Sounds.@ButtonsMain,
+      ...@Sounds
+    )
+  );
+  Text: @Text;
+  Padding: (Left: 85, Bottom: 10);
+};
+
+@SecondaryButton = TextButton {
+  @Sounds = ();
+  Anchor: (Height: 52);
+  Style: (
+    ...@SecondaryButtonStyle,
+    Sounds: (
+      ...$Sounds.@ButtonsMain,
+      ...@Sounds
+    )
+  );
+  Text: @Text;
+  Padding: (Left: 85, Bottom: 10);
+};
+
+$SocialBar.@Wrapper {}
+
+Group {
+  LayoutMode: Top;
+  Anchor: (Top: 420, Left: 0, Width: 660);
+  Padding: (Top: 17);
+
+  Group {
+    LayoutMode: Left;
+    @PrimaryButton #AdventureButton { @Text = %client.mainMenu.navigation.worlds + " "; }  // the space fixes an artifact with label masks
+  }
+
+  Group {
+    LayoutMode: Left;
+    @PrimaryButton #MinigamesButton { @Text = %client.mainMenu.navigation.minigames + " "; }  // the space fixes an artifact with label masks
+  }
+
+  Group {
+    LayoutMode: Left;
+    @PrimaryButton #ServersButton { @Text = %client.mainMenu.navigation.servers + " "; }  // the space fixes an artifact with label masks
+  }
+
+  Group {
+    LayoutMode: Left;
+    @PrimaryButton #AvatarButton { @Text = %client.mainMenu.navigation.avatar + " "; }
+  }
+}
+
+Group {
+  LayoutMode: Top;
+  Anchor: (Top: 880, Left: 0, Width: 460);
+
+  Group {
+    LayoutMode: Left;
+    @SecondaryButton #SettingsButton {
+      @Text = %client.mainMenu.navigation.settings + " ";  // the space fixes an artifact with label masks
+      @Sounds = (
+        Activate: (SoundPath: $Sounds.@ButtonsLightActivate, Volume: 6),
+        MouseHover: (
+          SoundPath: $Sounds.@ButtonsMainHover,
+          Volume: 2
+        )
+      );
+    }
+  }
+
+  Group {
+    LayoutMode: Left;
+    @SecondaryButton #QuitButton {
+      @Text = %client.mainMenu.navigation.quit + " ";  // the space fixes an artifact with label masks
+      @Sounds = (
+        Activate: (SoundPath: $Sounds.@ButtonsDestructiveActivate, Volume: 6),
+        MouseHover: (
+          SoundPath: $Sounds.@ButtonsMainHover,
+          Volume: 2
+        )
+      );
+    }
+  }
+}
+
+Label #Version {
+  Text: "Fable";
+  Anchor: (Top: 18, Left: 18);
+  Style: (TextColor: #ffd9b3, RenderBold: true, RenderUppercase: true, FontSize: 16);
+}
+
+PlayerPreviewComponent #AvatarPreview {
+  Anchor: (Top: 380, Width: 320, Height: 620);
+}
+
+Group {
+  LayoutMode: Right;
+  Anchor: (Height: 140, Bottom: 45, Right: 59);
+
+  Button #DiscordButton {
+    Anchor: (Height: 65, Right: 30);
+    TooltipText: %client.mainMenu.discord.button.tooltip;
+    TextTooltipStyle: $Common.@ButtonTextTooltipStyle;
+    Style: (
+      Default: (Background: PatchStyle(TexturePath: "../Common/Buttons/Secondary.png", Border: $Common.@ButtonBorderSize, Color: #ff9966(0.85))),
+      Hovered: (Background: PatchStyle(TexturePath: "../Common/Buttons/Secondary_Hovered.png", Border: $Common.@ButtonBorderSize, Color: #ff8844)),
+      Pressed: (Background: PatchStyle(TexturePath: "../Common/Buttons/Secondary_Pressed.png", Border: $Common.@ButtonBorderSize, Color: #ff7722)),
+      Disabled: (Background: PatchStyle(TexturePath: "../Common/Buttons/Disabled.png", Border: $Common.@ButtonBorderSize, Color: #ffffff(0.07))),
+      Sounds: (
+        ...$Sounds.@ButtonsLight
+      )
+    );
+    LayoutMode: Left;
+    Padding: (Right: 32, Left: 32);
+
+    Group {
+      Background: (TexturePath: "DiscordIcon.png", Color: #ffffff);
+      Anchor: (Width: 44, Height: 35);
+    }
+
+    Label {
+      Anchor: (Left: 14);
+      Text: %client.mainMenu.discord.button.label;
+      Style: (...$Common.@SecondaryButtonLabelStyle, FontSize: 21, TextColor: #ffffff, RenderBold: true);
+    }
+  }
+
+  Button #BugReportButton {
+   
+
+
+  }
+}
+
+Group #EarlyAccessPanel {
+  LayoutMode: Middle;
+  Anchor: (Right: 70, Top: 110, Width: 400);
+
+  Group {
+    Background: (TexturePath: "EAContainer.png", Border: 8, Color: #ff7722);
+    LayoutMode: Top;
+    Padding: (Full: 3);
+
+    Group {
+      Background: (TexturePath: "EAContainer.png", Border: 8, Color: #1e1b4b);
+      LayoutMode: Top;
+      Padding: (Vertical: 28, Horizontal: 24);
+
+      Label {
+        Text: "SUPPORT THE DEVS";
+        Style: (FontName: "Secondary", FontSize: 24, RenderBold: true, RenderUppercase: true, TextColor: #ffa366, HorizontalAlignment: Center);
+        Anchor: (Bottom: 12);
+      }
+
+      Group {
+        Anchor: (Height: 2, Bottom: 20);
+        Background: (TexturePath: "EADivider.png", Color: #ffa366(0.6));
+      }
+
+      Label {
+        Text: "If you enjoy this game, please support the official developers by purchasing Hytale.";
+        Style: (FontSize: 15, Wrap: true, TextColor: #d1d5db, HorizontalAlignment: Center);
+        Padding: (Horizontal: 8);
+      }
+    }
+  }
+}
